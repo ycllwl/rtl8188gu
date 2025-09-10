@@ -6,27 +6,45 @@ Is not original driver from Realtek, is build from source code from others offic
 
 Compiling & Building
 --------------------
-### Dependencies
-To compile the driver, you need to have make and a compiler installed. In addition,
-you must have the kernel headers installed. If you do not understand what this means,
-consult your distro.
-### Compiling
+第一步：确定内核头文件已安装
 
-> make
+ls -l /usr/src/linux-headers-$(uname -r)
 
-### Installing
 
-> sudo make install
+第二步：安装或更新binutils，来自其他教程:
+sudo apt-get install binutils
 
-### Disable CDROM mode and select in WiFi mode. (not for Ubuntu 20.04)
+第三步：安装gcc开发环境，来自其他教程:
+sudo apt-get install build-essential
 
-> eject /dev/cdrom0
 
-### Known problems
+拉去源代码：
+git clone https://github.com/McMCCRU/rtl8188gu.git
 
-1. Very slow upload speed.
-2. Problem reconnect from KNetworkManager in Kubuntu 20.04.
-3. In Ubuntu 20.04 detected as GSM modem, need remove option driver as "sudo rmmod option".
+cd rtl8188gu
 
-### Testing
-I tested on Ubuntu 16.04, 20.04 and last version OpenWRT, it's work...
+
+开始编译，根据自己的架构
+make ARCH=arm
+make ARCH=arm64
+
+开始安装驱动:
+sudo make install
+
+查看设备
+lsusb
+
+
+如果被识别为cdrom
+
+需要运行以下命令，安装eject 功能
+apt install eject
+
+然后运行
+eject /dev/cdrom
+
+使用以下命令查看可用的WiFi网络：
+nmcli dev wifi list
+
+连接到WiFi网络
+nmcli dev wifi connect YourWiFiName password yourpassword
